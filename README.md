@@ -1,8 +1,21 @@
 # Resume Evidence
 
-**An explainable Python tool for comparing skill mentions in a resume and a job description.**
+**Compare the skills named in a job description with the lines of a résumé that mention them.**
 
-A working implementation of the original resume-analyzer idea. The current version is deterministic: it does not call an LLM and does not claim to simulate an employer's ATS.
+This local Python app shows exactly which words contributed to a match. It uses a dictionary of skill aliases and preserves the original lines for review.
+
+[Matching logic](analyzer.py) · [Tests](tests/test_analyzer.py) · [Sample résumé](examples/resume.txt) · [Sample vacancy](examples/job.txt)
+
+## Read a result
+
+The [coverage test](tests/test_analyzer.py) compares two short inputs.
+
+| Input | Text |
+| --- | --- |
+| Résumé | Built Python services. Used SQL. |
+| Job description | Python, SQL and Docker |
+
+The analyzer finds evidence for Python and SQL. Docker remains unmentioned, giving **2 / 3 = 66.7%** coverage. This measures mentions only. A reviewer must still judge proficiency, context and the importance of each requirement.
 
 ## Try it in one minute
 
@@ -54,17 +67,15 @@ The standard-library HTTP server is for local demonstrations, not public deploym
 
 | File | Responsibility |
 |---|---|
-| analyzer.py | Normalization, skill evidence, coverage and CLI |
-| app.py | HTTP adapter |
-| webserver.py | Local HTTP transport and request validation |
-| static/ | Accessible form, evidence cards and responsive styles |
-| examples/ | Synthetic resume and vacancy |
-| tests/ | Matching edge cases, CLI and HTTP behavior |
-
-The old backend directory is retained as a historical scaffold; its previous dependency list has been replaced by an explanation of the dependency-free implementation.
+| [analyzer.py](analyzer.py) | Normalization, skill evidence, coverage and CLI |
+| [app.py](app.py) | HTTP adapter |
+| [webserver.py](webserver.py) | Local HTTP transport and request validation |
+| [static/](static/) | Accessible form, evidence cards and responsive styles |
+| [examples/](examples/) | Synthetic resume and vacancy |
+| [tests/](tests/) | Matching edge cases, CLI and HTTP behavior |
 
 ## Development notes
 
-This portfolio implementation was developed with AI coding assistance. Inspect the source and tests; no paid-client outcome or independent authorship claim is implied.
+The runnable application lives at the repository root. The `backend/` directory comes from an earlier scaffold. Development included AI coding assistance.
 
-Possible extensions: a configurable dictionary, PDF extraction with page evidence, and a separately evaluated semantic matching layer.
+A future evaluation could compare the current dictionary with semantic matching on a labeled set of vacancies.
